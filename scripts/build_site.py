@@ -116,7 +116,7 @@ def render(data, lang):
     for item in data['patents']:
         patents += f'<li><h3>{t(item["title"])}</h3><p>{t(item["inventors"])}</p><p class="secondary">{e(item["number"])} · {e(item["date"])}</p></li>'
     patents += '</ol></section>'
-    contact = f'''<section class="block contact" id="contact" aria-labelledby="contact-title"><div class="section-heading"><h2 id="contact-title">{label('保持联系','Get in touch')}</h2></div><p>{label('欢迎就生物信息学、抗菌材料相关研究及教学科研岗位与我联系。','For research collaborations in bioinformatics and antimicrobial materials, or teaching and research opportunities, please contact me by email.')}</p><a class="contact-link" href="mailto:{mail}">{mail}</a></section>'''
+    contact = f'''<section class="block contact" id="contact" aria-labelledby="contact-title"><div class="section-heading"><h2 id="contact-title">{label('保持联系','Get in touch')}</h2></div><p>{label('欢迎与我联系。','Feel free to contact me.')}</p><a class="contact-link" href="mailto:{mail}">{mail}</a></section>'''
     content = about + experience + publications + projects + patents + contact
     canonical = data['url'] + ('/zh.html' if zh else '/')
     page_title = label('王靖 | 生物信息学与抗菌材料', 'Jing Wang | Bioinformatics & Antimicrobial Materials')
