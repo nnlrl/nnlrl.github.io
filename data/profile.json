@@ -9,23 +9,23 @@
   "affiliation": {"zh": "内蒙古大学", "en": "Inner Mongolia University"},
   "field": {"zh": "抗菌材料与技术 · 生物信息学", "en": "Antimicrobial Materials · Bioinformatics"},
   "intro": {
-    "zh": "我于内蒙古大学获得动物学博士学位，并在该校化学化工学院完成博士后研究。我的研究聚焦于抗菌高分子材料、奶畜乳腺炎防治及相关生物信息学，包括乳腺组织修复与反刍动物发育。",
-    "en": "I received my Ph.D. in Zoology from Inner Mongolia University and completed postdoctoral research in its College of Chemistry and Chemical Engineering. I study antimicrobial polymers and mastitis prevention and treatment in dairy animals. My bioinformatics work examines mammary tissue repair and ruminant development."
+    "zh": "我于内蒙古大学获得动物学博士学位，并在该校化学化工学院完成博士后研究。我的研究聚焦于抗菌高分子材料，以及胚胎干细胞和反刍动物发育中的表观遗传调控。",
+    "en": "I received my Ph.D. in Zoology from Inner Mongolia University and completed postdoctoral research in its College of Chemistry and Chemical Engineering. I study antimicrobial polymers and epigenetic regulation in embryonic stem cells and during ruminant development."
   },
   "summary": {
-    "zh": "论文 17 篇，其中第一作者 4 篇。主持科研项目 1 项，参与科研项目 2 项。",
-    "en": "I have authored 17 papers, including four as first author. I have led one research project and participated in two others."
+    "zh": "已发表论文 17 篇，其中第一作者 4 篇。主持科研项目 1 项，参与科研项目 3 项。",
+    "en": "I have published 17 papers, including four as first author. I have led one research project and contributed to three others."
   },
   "interests": [
     {
-      "label": {"zh": "抗菌材料与乳腺炎防治", "en": "Antimicrobial materials & mastitis"},
-      "text": {"zh": "参与含氟阳离子共聚物和自组装胶束研究，在小鼠和绵羊乳腺炎模型中评价局部给药效果，并考察材料对细菌膜的作用及其生物相容性。", "en": "I contribute to research on fluorinated cationic copolymers and self-assembled micelles. We evaluate local treatment in mouse and sheep models of mastitis and study how these materials affect bacterial membranes and whether they are biocompatible."},
-      "tags": ["Antimicrobial polymers", "Self-assembly", "Mastitis"]
+      "label": {"zh": "抗菌材料与技术", "en": "Antimicrobial materials & technology"},
+      "text": {"zh": "面向乳房炎等耐药病原菌感染，设计合成新型抗菌高分子材料，结合细胞、微生物及动物感染模型，系统开展材料的抗菌机制与体内外生物相容性评价。", "en": "I design and synthesize new antimicrobial polymers for mastitis and other infections caused by drug-resistant pathogens. I use cell-based and microbiological assays and animal infection models to study how these materials act against bacteria and evaluate their biocompatibility in vitro and in vivo."},
+      "tags": ["Antimicrobial polymers", "Biocompatibility", "Mastitis"]
     },
     {
-      "label": {"zh": "生物信息学与多组学", "en": "Bioinformatics & multi-omics"},
-      "text": {"zh": "利用单细胞和组织转录组分析乳腺炎治疗后的炎症反应与乳腺组织修复，并结合表观组学研究反刍动物发育。", "en": "I use single-cell and tissue transcriptomics to study inflammation and mammary tissue repair after mastitis treatment, and epigenomics to study ruminant development."},
-      "tags": ["RNA-seq", "scRNA-seq", "Epigenomics"]
+      "label": {"zh": "生物信息学", "en": "Bioinformatics"},
+      "text": {"zh": "聚焦胚胎干细胞与反刍动物发育过程中的表观遗传调控机制，利用多组学技术解析全基因组 DNA 甲基化、染色质开放性及单细胞转录图谱的时空动态。", "en": "I study the mechanisms of epigenetic regulation in embryonic stem cells and during ruminant development. I use multi-omics to trace the spatial and temporal dynamics of genome-wide DNA methylation, chromatin accessibility and single-cell transcriptomes."},
+      "tags": ["DNA methylation", "Chromatin accessibility", "scRNA-seq"]
     }
   ],
   "experience": [
