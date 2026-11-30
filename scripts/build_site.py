@@ -14,6 +14,65 @@ def e(value):
     return html.escape(str(value), quote=True)
 
 
+def ext(url, name, css=''):
+    return f'<a class="{css}" href="{e(url)}" target="_blank" rel="noopener noreferrer">{name}</a>'
+
+
+def render_publications(items, lang):
+    zh = lang == 'zh'
+    roles = {
+        'first': '第一作者' if zh else 'First author',
+        'co_first': '共同第一作者' if zh else 'Co-first author',
+    }
+
+    def paper(item):
+        doi = item.get('doi')
+        title = e(item['title'])
+        in_press = item.get('status') == 'in_press'
+        badge = roles.get(item['author_role'])
+        links = [f'<span class="first-author">{badge}</span>'] if badge else []
+        if doi:
+            url = 'https://doi.org/' + doi
+            title = ext(url, title, 'paper-title')
+            links.append(ext(url, 'DOI', 'resource'))
+        elif not in_press:
+            url = 'https://pubmed.ncbi.nlm.nih.gov/?term=' + quote(item['title'])
+            links.append(ext(url, 'PubMed 检索' if zh else 'Find on PubMed', 'resource'))
+
+        before, name, after = item['authors'].partition('Wang, J.')
+        authors = f'{e(before)}<strong>{e(name)}</strong>{e(after)}'
+        citation = '<cite>' + e(item['journal']) + '</cite>'
+        if in_press:
+            citation += ' (in the press).'
+        else:
+            citation += f' <b>{e(item["volume"])},</b> {e(item["pages"])} ({e(item["year"])}).'
+        quartile = item['cas_quartile']
+        top = 'TOP' if item.get('cas_top') else ''
+        if zh:
+            metrics = f'[中科院{quartile}区{top}，IF {item["impact_factor"]:.1f}]'
+        else:
+            top_suffix = ' TOP' if top else ''
+            metrics = f'[CAS Q{quartile}{top_suffix}, IF {item["impact_factor"]:.1f}]'
+        return f'''<article class="paper" data-publication><span class="paper-year" aria-hidden="true">{e(item.get('year', '–'))}</span><div class="paper-body">
+      <p class="authors" lang="en">{authors}</p>
+      <h3 lang="en">{title}.</h3>
+      <p class="venue"><span lang="en">{citation}</span> {metrics}</p>
+      <div class="paper-links">{''.join(links)}</div></div></article>'''
+
+    first = [item for item in items if item['author_role'] in roles]
+    other = [item for item in items if item['author_role'] == 'collaborator']
+    heading = '学术论文' if zh else 'Publications'
+    summary = f'合作作者论文 · {len(other)} 篇' if zh else f'Co-authored publications · {len(other)}'
+    return (
+        f'<section class="block publications" id="publications" aria-labelledby="publications-title">'
+        f'<div class="section-heading"><h2 id="publications-title">{heading}</h2></div>'
+        + ''.join(paper(item) for item in first)
+        + f'<details class="more-papers"><summary>{summary}<span aria-hidden="true">+</span></summary>'
+        + ''.join(paper(item) for item in other)
+        + '</details></section>'
+    )
+
+
 def render(data, lang):
     style = 'memphis'
     zh = lang == 'zh'
@@ -21,8 +80,6 @@ def render(data, lang):
         return e(value[lang] if isinstance(value, dict) else value)
     def label(chinese, english):
         return chinese if zh else english
-    def ext(url, name, css=''):
-        return f'<a class="{css}" href="{e(url)}" target="_blank" rel="noopener noreferrer">{name}</a>'
     name = t(data['name'])
     nav = ''.join(f'<a href="#{key}">{label(cn,en)}</a>' for key,cn,en in [
         ('about','概况','About'), ('experience','经历','Experience'),
@@ -50,20 +107,7 @@ def render(data, lang):
     experience += ''.join(career(item,label('科研','Research')) for item in data['experience'])
     experience += ''.join(career(item,label('教育','Education')) for item in data['education'])
     experience += '</ol></section>'
-    def authors(value):
-        return '; '.join(f'<strong>{e(part.strip())}</strong>' if part.strip() in ['Jing Wang','Wang J'] else e(part.strip()) for part in value.split(';'))
-    def paper(item):
-        doi = item.get('doi')
-        title = ext('https://doi.org/'+doi,e(item['title']),'paper-title') if doi else e(item['title'])
-        resource = ext('https://doi.org/'+doi,'DOI','resource') if doi else ext('https://pubmed.ncbi.nlm.nih.gov/?term='+quote(item['title']),label('PubMed 检索','Find on PubMed'),'resource')
-        badge = f'<span class="first-author">{label("第一作者","First author")}</span>' if item['first_author'] else ''
-        return f'''<article class="paper" data-publication><span class="paper-year">{item['year']}</span><div class="paper-body"><h3>{title}</h3><p class="authors">{authors(item['authors'])}</p><p class="venue"><cite>{e(item['journal'])}</cite> · {item['year']} · {e(item['citation'])}</p><div class="paper-links">{badge}{resource}</div></div></article>'''
-    first = sorted([item for item in data['publications'] if item['first_author']], key=lambda item:item['year'],reverse=True)
-    other = sorted([item for item in data['publications'] if not item['first_author']], key=lambda item:item['year'],reverse=True)
-    publications = f'''<section class="block publications" id="publications" aria-labelledby="publications-title"><div class="section-heading"><h2 id="publications-title">{label('学术论文','Publications')}</h2><span class="heading-note">{label('第一作者论文','First-author papers')}</span></div>'''
-    publications += ''.join(paper(item) for item in first)
-    publications += f'<details class="more-papers"><summary>{label(f"合作作者论文 · {len(other)} 篇",f"Co-authored publications · {len(other)}")}<span aria-hidden="true">+</span></summary>'
-    publications += ''.join(paper(item) for item in other)+'</details></section>'
+    publications = render_publications(data['publications'], lang)
     projects = f'''<section class="block projects" id="projects" aria-labelledby="projects-title"><div class="section-heading"><h2 id="projects-title">{label('科研项目','Research projects')}</h2></div><div class="project-list">'''
     for item in data['projects']:
         projects += f'''<article class="project"><div class="project-top"><span class="project-role">{t(item['role'])}</span><span class="date">{e(item['date'])}</span></div><h3>{t(item['title'])}</h3><p>{t(item['funder'])} · {t(item['amount'])}</p></article>'''
@@ -72,14 +116,8 @@ def render(data, lang):
     for item in data['patents']:
         patents += f'<li><h3>{t(item["title"])}</h3><p>{t(item["inventors"])}</p><p class="secondary">{e(item["number"])} · {e(item["date"])}</p></li>'
     patents += '</ol></section>'
-    skills = f'<section class="block skills" id="skills" aria-labelledby="skills-title"><div class="section-heading"><h2 id="skills-title">{label("研究与技术能力","Research skills")}</h2></div><dl>'
-    for item in data['skills']:
-        skills += f'<div><dt>{t(item["title"])}</dt><dd>{t(item["text"])}</dd></div>'
-    skills += f'</dl><p class="secondary">{t(data["language"])}</p></section>'
-    awards = f'<section class="block awards" id="awards" aria-labelledby="awards-title"><div class="section-heading"><h2 id="awards-title">{label("荣誉与奖励","Honors & awards")}</h2></div><ul>'
-    awards += ''.join(f'<li><span>{t(item["name"])}</span><span class="date">{item["year"]}</span></li>' for item in data['awards'])+'</ul></section>'
     contact = f'''<section class="block contact" id="contact" aria-labelledby="contact-title"><div class="section-heading"><h2 id="contact-title">{label('保持联系','Get in touch')}</h2></div><p>{label('欢迎就生物信息学、抗菌材料相关研究及教学科研岗位与我联系。','For research collaborations in bioinformatics and antimicrobial materials, or teaching and research opportunities, please contact me by email.')}</p><a class="contact-link" href="mailto:{mail}">{mail}</a></section>'''
-    content = about + experience + publications + projects + patents + skills + awards + contact
+    content = about + experience + publications + projects + patents + contact
     canonical = data['url'] + ('/zh.html' if zh else '/')
     page_title = label('王靖 | 生物信息学与抗菌材料', 'Jing Wang | Bioinformatics & Antimicrobial Materials')
     person = {
@@ -120,7 +158,11 @@ def main():
         + ''.join(f'<url><loc>{base}/{page}</loc><lastmod>{profile["updated"]}</lastmod></url>\n' for page in ['', 'zh.html'])
         + '</urlset>\n'
     )
-    print('Built English index.html, en.html alias and Chinese zh.html: 11 publications, 3 projects, 2 patents.')
+    print(
+        'Built English index.html, en.html alias and Chinese zh.html: '
+        f'{len(profile["publications"])} publications, {len(profile["projects"])} projects, '
+        f'{len(profile["patents"])} patents.'
+    )
 
 
 if __name__ == '__main__':
