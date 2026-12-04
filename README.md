@@ -31,7 +31,7 @@ python3 -m http.server 8765 --bind 127.0.0.1
 - 论文、科研经历和研究概况以 2026-11-30 提供的完整版简历为准。博士后年份为 **2023–2026**。
 - 按简历顺序展示 17 篇论文，其中 1 篇待刊。默认展示 5 篇第一作者或共同第一作者论文，其他 12 篇可展开。
 - 期刊缩写和卷页沿用简历标注。已发表论文提供 DOI 链接或 PubMed 检索入口。
-- 影响因子采用 2026 年 JCR 发布的 2025 年数据。分区和 TOP 标记采用中科院 2025 年升级版大类。 [2026 年 JCR 发布公告](https://clarivate.com/news/clarivate-releases-journal-citation-reports-2026/) · [中科院分区表停更声明](https://las.cas.cn/news/tzgg/202603/t20260327_8178738.html)
+- 影响因子采用 2026 年 JCR 发布的 2025 年数据。分区和 TOP 标记默认采用中科院 2025 年升级版大类，历史分区在对应条目注明。 [2026 年 JCR 发布公告](https://clarivate.com/news/clarivate-releases-journal-citation-reports-2026/) · [中科院分区表停更声明](https://las.cas.cn/news/tzgg/202603/t20260327_8178738.html)
 - 专利保留简历中的名称、发明人和申请号，不依据申请号推断授权状态。英文专利名为内容翻译。
 - 公开页面展示工作邮箱和 GitHub；没有加入出生日期、民族、手机号，也没有上传原始简历文件。
 - 个人简介区使用用户提供的照片，文件为 `assets/images/jing-wang.jpg`；方形头像通过页面样式展示，原图内容不变。左上角入口文字为 Home。
