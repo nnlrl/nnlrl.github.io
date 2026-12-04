@@ -48,18 +48,11 @@ def render_publications(items, lang):
             citation += f' <b>{e(item["volume"])},</b> {e(item["pages"])} ({e(item["year"])}).'
         quartile = item['cas_quartile']
         top = 'TOP' if item.get('cas_top') else ''
-        historical = item.get('cas_historical')
         if zh:
-            cas = f'中科院{quartile}区{top}'
-            if historical:
-                cas += '（历史分区）'
-            metrics = f'[{cas}，IF {item["impact_factor"]:.1f}]'
+            metrics = f'[中科院{quartile}区{top}，IF {item["impact_factor"]:.1f}]'
         else:
             top_suffix = ' TOP' if top else ''
-            cas = f'CAS Q{quartile}{top_suffix}'
-            if historical:
-                cas += ' (historical)'
-            metrics = f'[{cas}, IF {item["impact_factor"]:.1f}]'
+            metrics = f'[CAS Q{quartile}{top_suffix}, IF {item["impact_factor"]:.1f}]'
         return f'''<article class="paper" data-publication><span class="paper-year" aria-hidden="true">{e(item.get('year', '–'))}</span><div class="paper-body">
       <p class="authors" lang="en">{authors}</p>
       <h3 lang="en">{title}.</h3>
@@ -70,8 +63,8 @@ def render_publications(items, lang):
     other = [item for item in items if item['author_role'] == 'collaborator']
     heading = '学术论文' if zh else 'Publications'
     metrics_note = (
-        '影响因子采用 2026 年 JCR 发布的 2025 年数据。中科院分区默认采用 2025 年升级版大类。' if zh
-        else 'Impact factors use 2025 data from the 2026 JCR. CAS zones use the 2025 broad subject categories unless marked historical.'
+        '影响因子采用 2026 年 JCR 发布的 2025 年数据。中科院分区采用 2025 年升级版大类。' if zh
+        else 'Impact factors use 2025 data from the 2026 JCR. CAS zones use the broad subject categories of the 2025 edition.'
     )
     summary = f'合作作者论文 · {len(other)} 篇' if zh else f'Co-authored publications · {len(other)}'
     return (
