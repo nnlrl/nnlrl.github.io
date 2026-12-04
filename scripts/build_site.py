@@ -62,10 +62,15 @@ def render_publications(items, lang):
     first = [item for item in items if item['author_role'] in roles]
     other = [item for item in items if item['author_role'] == 'collaborator']
     heading = '学术论文' if zh else 'Publications'
+    metrics_note = (
+        '影响因子采用 2026 年 JCR 发布的 2025 年数据。中科院分区采用 2025 年升级版大类。' if zh
+        else 'Impact factors use 2025 data from the 2026 JCR. CAS zones use the broad subject categories of the 2025 edition.'
+    )
     summary = f'合作作者论文 · {len(other)} 篇' if zh else f'Co-authored publications · {len(other)}'
     return (
         f'<section class="block publications" id="publications" aria-labelledby="publications-title">'
         f'<div class="section-heading"><h2 id="publications-title">{heading}</h2></div>'
+        f'<p class="secondary">{metrics_note}</p>'
         + ''.join(paper(item) for item in first)
         + f'<details class="more-papers"><summary>{summary}<span aria-hidden="true">+</span></summary>'
         + ''.join(paper(item) for item in other)
